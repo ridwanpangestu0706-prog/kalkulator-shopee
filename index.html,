@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Kalkulator Shopee — Harga Jual & Potongan</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#2a3a52;--text:#eef4ff;--muted:#9fb0c7;--gold:#f4c75e;--green:#42d392;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#101b2c 55%,#0b1220);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{max-width:1040px;margin:auto;padding:24px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#f6d36f,#bd8d27);display:grid;place-items:center;color:#182235;font-weight:900;font-size:20px}
+h1{font-size:clamp(22px,4vw,30px);line-height:1.15;margin:0}.sub{color:var(--muted);margin:5px 0 0;font-size:13px}
+.pill{border:1px solid var(--line);padding:7px 11px;border-radius:999px;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.card{background:rgba(18,29,46,.96);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 35px #0002}
+h2{font-size:17px;margin:0 0 16px}.field{margin:0 0 14px}.field label{display:block;color:#c8d5e7;font-size:13px;margin-bottom:7px}
+input,select{width:100%;border:1px solid #354963;background:#0d1726;color:var(--text);border-radius:10px;padding:12px 13px;font:inherit;outline:none}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f4c75e22}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{font-size:11px;color:var(--muted);margin-top:5px}
+.results{display:grid;gap:11px}.hero{background:linear-gradient(135deg,#263b55,#1a2a40);border:1px solid #52677f;border-radius:15px;padding:18px}
+.hero small{color:#c0cde0}.price{font-size:clamp(30px,6vw,42px);font-weight:850;color:var(--gold);letter-spacing:-1px;margin:3px 0 10px;overflow-wrap:anywhere}
+.btns{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:10px;padding:10px 13px;background:var(--gold);color:#182235;font-weight:750;cursor:pointer}.btn.secondary{background:#263950;color:var(--text);border:1px solid #425773}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #29394e}.stat:last-child{border:0}.stat span:first-child{color:var(--muted)}.stat strong{text-align:right}
+.profit{color:var(--green)}.negative{color:var(--red)}
+.details{margin-top:16px}.details summary{cursor:pointer;color:var(--gold);font-weight:650;margin-bottom:12px}
+.note{font-size:12px;color:var(--muted);background:#0d1726;border:1px solid var(--line);padding:12px;border-radius:12px;margin-top:14px}
+.footer{text-align:center;color:#8092aa;font-size:11px;margin-top:18px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{padding:18px 12px 35px}.card{padding:16px}.top{align-items:flex-start}.pill{white-space:nowrap}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">S</div><div><h1>Kalkulator Shopee</h1><p class="sub">Hitung potongan, estimasi saldo, dan harga jual produk.</p></div></div>
+    <div class="pill">Offline • Bisa di HP</div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>1. Data Produk & Target</h2>
+      <div class="field"><label for="capital">Harga beli / modal produk (Rp)</label><input id="capital" type="number" min="0" step="100" value="40000"></div>
+      <div class="row">
+        <div class="field"><label for="category">Kategori preset</label><select id="category"><option value="non">Sepatu non-olahraga</option><option value="sport">Sepatu olahraga</option><option value="custom">Atur manual</option></select></div>
+        <div class="field"><label for="profit">Target keuntungan (%)</label><input id="profit" type="number" min="-99" step="1" value="120"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="rounding">Pembulatan harga jual</label><select id="rounding"><option value="1000">Naik ke Rp1.000</option><option value="500">Naik ke Rp500</option><option value="100">Naik ke Rp100</option><option value="1">Tanpa pembulatan</option></select></div>
+        <div class="field"><label for="orderFee">Biaya per pesanan (Rp)</label><input id="orderFee" type="number" min="0" step="50" value="1250"></div>
+      </div>
+
+      <h2 style="margin-top:20px">2. Persentase Potongan</h2>
+      <div class="row">
+        <div class="field"><label for="admin">Administrasi (%)</label><input id="admin" type="number" min="0" step=".1" value="9"></div>
+        <div class="field"><label for="shipping">Gratis ongkir (%)</label><input id="shipping" type="number" min="0" step=".1" value="10.5"></div>
+        <div class="field"><label for="promo">Promo ekstra (%)</label><input id="promo" type="number" min="0" step=".1" value="4.5"></div>
+        <div class="field"><label for="tax">Pajak (%)</label><input id="tax" type="number" min="0" step=".1" value=".5"></div>
+      </div>
+      <div class="hint">Preset awal mengikuti asumsi yang kamu berikan sebelumnya. Semua persentase bisa diubah sesuai biaya aktual di Seller Centre.</div>
+      <div class="btns" style="margin-top:18px"><button class="btn" id="reset">Kembalikan preset</button><button class="btn secondary" id="copySummary">Salin rincian</button></div>
+    </section>
+
+    <section class="card">
+      <h2>3. Hasil Perhitungan</h2>
+      <div class="results">
+        <div class="hero">
+          <small>Harga jual yang disarankan</small>
+          <div class="price" id="sellPrice">Rp118.000</div>
+          <div class="btns"><button class="btn" id="copyPrice">Salin harga jual</button></div>
+        </div>
+        <div class="stat"><span>Total potongan persentase</span><strong id="totalPct">24,5%</strong></div>
+        <div class="stat"><span>Potongan persentase (Rp)</span><strong id="pctAmount">Rp0</strong></div>
+        <div class="stat"><span>Biaya per pesanan</span><strong id="feeAmount">Rp1.250</strong></div>
+        <div class="stat"><span>Total potongan (Rp)</span><strong id="totalDeduction">Rp0</strong></div>
+        <div class="stat"><span>Estimasi saldo diterima</span><strong id="net">Rp0</strong></div>
+        <div class="stat"><span>Modal produk</span><strong id="capitalOut">Rp40.000</strong></div>
+        <div class="stat"><span>Estimasi keuntungan bersih</span><strong class="profit" id="profitAmount">Rp0</strong></div>
+        <div class="stat"><span>Keuntungan terhadap modal</span><strong id="actualProfit">0%</strong></div>
+      </div>
+      <div class="note" id="explain">Perhitungan menggunakan persentase potongan dari harga jual dan biaya tetap per pesanan.</div>
+      <details class="details">
+        <summary>Rumus perhitungan</summary>
+        <div class="hint">Harga jual sebelum pembulatan = (Modal × (1 + Target keuntungan) + Biaya per pesanan) ÷ (1 − Total persentase potongan).</div>
+        <div class="hint" style="margin-top:7px">Estimasi saldo = Harga jual − (Harga jual × total persentase) − biaya per pesanan.</div>
+      </details>
+    </section>
+  </main>
+  <div class="note"><strong>Catatan penting:</strong> Ini kalkulator estimasi, bukan tarif resmi Shopee. Dasar pengenaan, kategori, program, batas biaya, pajak, voucher, subsidi, dan biaya lain dapat berbeda menurut akun, produk, serta program yang diikuti. Periksa rincian biaya aktual di Seller Centre. Iklan, retur, pembatalan, dan biaya operasional lain belum termasuk.</div>
+  <div class="footer">Kalkulator Shopee • File website mandiri • Data dihitung langsung di perangkat</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const ids=['capital','profit','rounding','orderFee','admin','shipping','promo','tax'];
+const presets={non:{admin:9,shipping:10.5,promo:4.5,tax:.5,orderFee:1250},sport:{admin:10,shipping:11,promo:4.5,tax:.5,orderFee:1250}};
+const rupiah=n=>'Rp'+Math.round(Number.isFinite(n)?n:0).toLocaleString('id-ID');
+const pct=n=>(Number.isFinite(n)?n:0).toLocaleString('id-ID',{maximumFractionDigits:2})+'%';
+function num(id){const v=parseFloat($(id).value);return Number.isFinite(v)?v:0}
+function calculate(){
+ const capital=Math.max(0,num('capital')), target=num('profit'), order=Math.max(0,num('orderFee'));
+ const admin=Math.max(0,num('admin')),shipping=Math.max(0,num('shipping')),promo=Math.max(0,num('promo')),tax=Math.max(0,num('tax'));
+ const total=admin+shipping+promo+tax, rate=total/100;
+ const denominator=1-rate;
+ let raw=denominator>0?(capital*(1+target/100)+order)/denominator:NaN;
+ const step=Math.max(1,num('rounding'));
+ let sell=Number.isFinite(raw)?Math.ceil(raw/step)*step:NaN;
+ const pctCost=sell*rate, deductions=pctCost+order, net=sell-deductions, profit=net-capital;
+ $('sellPrice').textContent=Number.isFinite(sell)?rupiah(sell):'Tidak valid';
+ $('totalPct').textContent=pct(total);$('pctAmount').textContent=rupiah(pctCost);$('feeAmount').textContent=rupiah(order);
+ $('totalDeduction').textContent=rupiah(deductions);$('net').textContent=rupiah(net);$('capitalOut').textContent=rupiah(capital);
+ $('profitAmount').textContent=rupiah(profit);$('profitAmount').className=profit>=0?'profit':'negative';
+ $('actualProfit').textContent=capital>0?pct(profit/capital*100):'—';
+ $('actualProfit').className=profit>=0?'profit':'negative';
+ $('explain').textContent=denominator<=0?'Total persentase potongan harus kurang dari 100%.':`Harga jual sebelum pembulatan: ${rupiah(raw)}. Harga jual dibulatkan naik ke kelipatan ${rupiah(step)}.`;
+ window.calcData={capital,target,order,admin,shipping,promo,tax,total,raw,sell,pctCost,deductions,net,profit};
+}
+$('category').addEventListener('change',()=>{
+ const c=$('category').value;if(presets[c]){Object.entries(presets[c]).forEach(([k,v])=>$(k).value=v)}calculate();
+});
+ids.forEach(id=>$(id).addEventListener('input',()=>{if(['admin','shipping','promo','tax','orderFee'].includes(id))$('category').value='custom';calculate()}));
+$('reset').onclick=()=>{$('category').value='non';Object.entries(presets.non).forEach(([k,v])=>$(k).value=v);$('capital').value=40000;$('profit').value=120;$('rounding').value=1000;calculate()};
+$('copyPrice').onclick=async()=>{const t=rupiah(window.calcData.sell);try{await navigator.clipboard.writeText(t);$('copyPrice').textContent='Tersalin!';setTimeout(()=>$('copyPrice').textContent='Salin harga jual',1500)}catch(e){alert('Harga jual: '+t)}};
+$('copySummary').onclick=async()=>{const d=window.calcData;const t=`KALKULATOR SHOPEE\nModal: ${rupiah(d.capital)}\nTarget keuntungan: ${pct(d.target)}\nTotal potongan: ${pct(d.total)}\nHarga jual: ${rupiah(d.sell)}\nPotongan persentase: ${rupiah(d.pctCost)}\nBiaya per pesanan: ${rupiah(d.order)}\nTotal potongan: ${rupiah(d.deductions)}\nSaldo diterima: ${rupiah(d.net)}\nKeuntungan bersih: ${rupiah(d.profit)}`;try{await navigator.clipboard.writeText(t);$('copySummary').textContent='Tersalin!';setTimeout(()=>$('copySummary').textContent='Salin rincian',1500)}catch(e){alert(t)}};
+calculate();
+</script>
+</body>
+</html>
